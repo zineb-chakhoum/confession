@@ -1,0 +1,205 @@
+@layer base {
+  :root {
+    /* Romantic Color Palette */
+    --romantic-black: #0a0a0a;
+    --romantic-burgundy: #8b0a1a;
+    --romantic-deep-burgundy: #5a0612;
+    --romantic-purple: #2d1b3d;
+    --romantic-deep-purple: #1a0f26;
+    --romantic-silver: #c0c0c8;
+    --romantic-white-glow: #f8f8ff;
+    --romantic-gold: #d4af37;
+
+    /* Glow effects */
+    --glow-burgundy: rgba(139, 10, 26, 0.5);
+    --glow-purple: rgba(45, 27, 61, 0.5);
+    --glow-white: rgba(248, 248, 255, 0.3);
+  }
+}
+
+/* Romantic font import */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+
+/* Particle animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--glow-burgundy), 0 0 40px var(--glow-burgundy);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--glow-burgundy), 0 0 60px var(--glow-burgundy), 0 0 80px var(--glow-purple);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes page-turn {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(-90deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+/* Fog effect */
+@keyframes fog-drift {
+  0% {
+    transform: translateX(-10%) translateY(0);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translateX(10%) translateY(-5%);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateX(-10%) translateY(0);
+    opacity: 0.1;
+  }
+}
+
+/* Utility classes */
+.font-romantic-title {
+  font-family: 'Cinzel', serif;
+}
+
+.font-romantic-body {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-romantic-elegant {
+  font-family: 'Playfair Display', serif;
+}
+
+.text-shadow-glow {
+  text-shadow: 0 0 20px var(--glow-white), 0 0 40px var(--glow-burgundy);
+}
+
+.text-shadow-soft {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Background gradient */
+.bg-romantic-gradient {
+  background: linear-gradient(135deg, var(--romantic-black) 0%, var(--romantic-deep-purple) 50%, var(--romantic-deep-burgundy) 100%);
+}
+
+.bg-romantic-radial {
+  background: radial-gradient(circle at center, var(--romantic-deep-purple) 0%, var(--romantic-black) 100%);
+}
+
+/* Glass morphism effect */
+.glass-romantic {
+  background: rgba(45, 27, 61, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(192, 192, 200, 0.1);
+}
+
+/* Scrollbar styling */
+.romantic-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.romantic-scrollbar::-webkit-scrollbar-track {
+  background: var(--romantic-deep-purple);
+}
+
+.romantic-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--romantic-burgundy);
+  border-radius: 4px;
+}
+
+.romantic-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--romantic-silver);
+}
+
+/* Mobile responsive improvements */
+@media (max-width: 768px) {
+  .font-romantic-title {
+    font-size: 0.9em;
+  }
+
+  .font-romantic-body {
+    font-size: 0.95em;
+  }
+
+  .font-romantic-elegant {
+    font-size: 0.9em;
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 10px var(--glow-white), 0 0 20px var(--glow-burgundy);
+  }
+
+  .glass-romantic {
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .romantic-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  /* Adjust fixed elements for very small screens */
+  .glass-romantic {
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* Ultra small screens */
+@media (max-width: 360px) {
+  .font-romantic-title {
+    font-size: 0.85em;
+  }
+
+  .font-romantic-body {
+    font-size: 0.9em;
+  }
+}
+
+/* Perspective for 3D transforms */
+.perspective-1000 {
+  perspective: 1000px;
+}
